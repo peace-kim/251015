@@ -3,16 +3,167 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>현재 시각 타이머</title>
+    <title>세계 타격 타이머</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="container">
-      <h1>현재 시각</h1>
-      <p id="clock" class="clock">--:--:--</p>
-      <button id="toggle" class="toggle-button" type="button">
-        멈춤
-      </button>
+    <main class="layout">
+      <section class="timer-card" aria-live="polite">
+        <header class="card-header">
+          <h1 id="title">세계 타격 타이머</h1>
+          <div class="action-group">
+            <button
+              id="languageToggle"
+              class="chip-button"
+              type="button"
+              aria-label="Switch language"
+            >
+              English
+            </button>
+            <button id="toggle" class="primary-button" type="button">멈춤</button>
+          </div>
+        </header>
+        <div class="time-display" id="timeDisplay">
+          <div class="day-period" id="dayPeriod">--</div>
+          <div class="core-time">
+            <span class="digit" id="hours">--</span>
+            <span class="separator">:</span>
+            <span class="digit" id="minutes">--</span>
+            <span class="separator">:</span>
+            <span class="digit" id="seconds">--</span>
+          </div>
+          <div class="milliseconds" id="milliseconds">.000</div>
+          <div class="time-zone-info" id="timezoneLabel">Asia/Seoul</div>
+        </div>
+      </section>
+      <section class="map-panel" aria-labelledby="mapHeading">
+        <h2 id="mapHeading" class="visually-hidden">세계 지도</h2>
+        <div class="map-board">
+          <div class="map-art" aria-hidden="true"></div>
+          <div class="city-layer" role="list">
+            <button
+              class="city-marker"
+              type="button"
+              role="listitem"
+              data-timezone="America/Los_Angeles"
+              data-name-ko="로스앤젤레스"
+              data-name-en="Los Angeles"
+              style="--x:18%; --y:54%;"
+            >
+              <span class="city-name">Los Angeles</span>
+              <span class="city-phase">Day</span>
+            </button>
+            <button
+              class="city-marker"
+              type="button"
+              role="listitem"
+              data-timezone="America/New_York"
+              data-name-ko="뉴욕"
+              data-name-en="New York"
+              style="--x:32%; --y:48%;"
+            >
+              <span class="city-name">New York</span>
+              <span class="city-phase">Day</span>
+            </button>
+            <button
+              class="city-marker"
+              type="button"
+              role="listitem"
+              data-timezone="America/Sao_Paulo"
+              data-name-ko="상파울루"
+              data-name-en="Sao Paulo"
+              style="--x:38%; --y:66%;"
+            >
+              <span class="city-name">Sao Paulo</span>
+              <span class="city-phase">Day</span>
+            </button>
+            <button
+              class="city-marker"
+              type="button"
+              role="listitem"
+              data-timezone="Europe/London"
+              data-name-ko="런던"
+              data-name-en="London"
+              style="--x:52%; --y:40%;"
+            >
+              <span class="city-name">London</span>
+              <span class="city-phase">Day</span>
+            </button>
+            <button
+              class="city-marker"
+              type="button"
+              role="listitem"
+              data-timezone="Europe/Paris"
+              data-name-ko="파리"
+              data-name-en="Paris"
+              style="--x:55%; --y:44%;"
+            >
+              <span class="city-name">Paris</span>
+              <span class="city-phase">Day</span>
+            </button>
+            <button
+              class="city-marker"
+              type="button"
+              role="listitem"
+              data-timezone="Africa/Cairo"
+              data-name-ko="카이로"
+              data-name-en="Cairo"
+              style="--x:58%; --y:50%;"
+            >
+              <span class="city-name">Cairo</span>
+              <span class="city-phase">Day</span>
+            </button>
+            <button
+              class="city-marker"
+              type="button"
+              role="listitem"
+              data-timezone="Asia/Dubai"
+              data-name-ko="두바이"
+              data-name-en="Dubai"
+              style="--x:64%; --y:50%;"
+            >
+              <span class="city-name">Dubai</span>
+              <span class="city-phase">Day</span>
+            </button>
+            <button
+              class="city-marker is-active"
+              type="button"
+              role="listitem"
+              data-timezone="Asia/Seoul"
+              data-name-ko="서울"
+              data-name-en="Seoul"
+              style="--x:78%; --y:46%;"
+            >
+              <span class="city-name">Seoul</span>
+              <span class="city-phase">Day</span>
+            </button>
+            <button
+              class="city-marker"
+              type="button"
+              role="listitem"
+              data-timezone="Asia/Tokyo"
+              data-name-ko="도쿄"
+              data-name-en="Tokyo"
+              style="--x:81%; --y:44%;"
+            >
+              <span class="city-name">Tokyo</span>
+              <span class="city-phase">Day</span>
+            </button>
+            <button
+              class="city-marker"
+              type="button"
+              role="listitem"
+              data-timezone="Australia/Sydney"
+              data-name-ko="시드니"
+              data-name-en="Sydney"
+              style="--x:88%; --y:72%;"
+            >
+              <span class="city-name">Sydney</span>
+              <span class="city-phase">Day</span>
+            </button>
+          </div>
+        </div>
+      </section>
     </main>
     <script src="script.js"></script>
   </body>
