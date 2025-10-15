@@ -1,0 +1,7 @@
+.venv/
+car_picker/.venv*/
+car_picker/data/
+car_picker/archive.zip
+*.zip
+__pycache__/
+*.pyc
